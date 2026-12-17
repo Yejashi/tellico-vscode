@@ -348,11 +348,6 @@
           "default": true,
           "description": "Use Magic Context instead of OpenCode's compaction (opencode-tellico --no-magic-context when off)."
         },
-        "tellico.backgroundSubagents": {
-          "type": "boolean",
-          "default": false,
-          "description": "Dispatch workers in the background (TELLICO_BACKGROUND_SUBAGENTS=1). Off, like the launcher: the lead waits for each worker's report, which the model tracks far more reliably."
-        },
         "tellico.attachActiveEditor": {
           "type": "boolean",
           "default": true,

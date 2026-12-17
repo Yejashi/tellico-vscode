@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Background subagents setting removed.** OpenCode 2.5 runs every
+  subagent in the background, and `opencode-tellico` no longer reads
+  `TELLICO_BACKGROUND_SUBAGENTS`, so the setting did nothing.
+
 ## 0.4.0 -- 2026-10-16
 
 - **Add MCP server** offers the servers already on this machine: other

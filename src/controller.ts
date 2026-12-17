@@ -101,7 +101,7 @@ export class Controller implements vscode.Disposable {
           else void this.ide.unregister(this.api).then(() => this.refreshMcp());
         }
         if (
-          ["launcherPath", "leadNode", "magicContext", "backgroundSubagents", "connection", "gatewayUrl", "websearch", "steps", "loopGuard", "remoteControl"].some((k) =>
+          ["launcherPath", "leadNode", "magicContext", "connection", "gatewayUrl", "websearch", "steps", "loopGuard", "remoteControl"].some((k) =>
             e.affectsConfiguration(`tellico.${k}`),
           )
         ) {
@@ -172,7 +172,6 @@ export class Controller implements vscode.Disposable {
       gatewayUrl: c.get<string>("gatewayUrl", ""),
       leadNode: c.get("leadNode", "auto") as LaunchSettings["leadNode"],
       magicContext: c.get("magicContext", true),
-      backgroundSubagents: c.get("backgroundSubagents", false),
       websearch: c.get<string>("websearch", "default"),
       steps: c.get<number>("steps", 0),
       loopGuard: c.get<boolean>("loopGuard", true),

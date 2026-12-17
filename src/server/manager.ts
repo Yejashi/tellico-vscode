@@ -20,7 +20,6 @@ export interface LaunchSettings {
   gatewayUrl: string;
   leadNode: "auto" | "0" | "1";
   magicContext: boolean;
-  backgroundSubagents: boolean;
   /** TELLICO_WEBSEARCH; "default" leaves the launcher's choice. */
   websearch: string;
   /** TELLICO_STEPS; 0 leaves the launcher's default. */
@@ -103,7 +102,9 @@ export class ServerManager {
     const env = { ...process.env };
     env.PATH = [join(homedir(), ".local", "bin"), env.PATH ?? ""].join(delimiter);
     env.OPENCODE_PASSWORD = password;
-    env.TELLICO_BACKGROUND_SUBAGENTS = s.backgroundSubagents ? "1" : "0";
+    // OpenCode 2.5 runs every subagent in the background, so there is no
+    // dispatch mode to pass (the launcher dropped TELLICO_BACKGROUND_SUBAGENTS).
+    delete env.TELLICO_BACKGROUND_SUBAGENTS;
     // Explicit either way, so a value inherited from VS Code's own shell
     // cannot silently pick the connection.
     delete env.TELLICO_CONNECTION;
